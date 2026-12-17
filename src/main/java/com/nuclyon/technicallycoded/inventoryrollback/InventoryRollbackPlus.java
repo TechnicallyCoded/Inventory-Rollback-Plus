@@ -217,6 +217,7 @@ public class InventoryRollbackPlus extends InventoryRollback {
     @Override
     public void bStats() {
         Metrics metrics = new Metrics(this,  	9437);
+        Metrics foliaMetrics = new Metrics(this, 36108);
 
         if (ConfigData.isbStatsEnabled())
             InventoryRollbackPlus.getInstance().getConsoleSender().sendMessage(MessageData.getPluginPrefix() + "bStats are enabled");
