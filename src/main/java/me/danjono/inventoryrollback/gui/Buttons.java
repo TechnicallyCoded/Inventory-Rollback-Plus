@@ -66,7 +66,16 @@ public class Buttons {
 
     private static final Material shulkerBox =
             InventoryRollbackPlus.getInstance().getVersion().greaterOrEqThan(BukkitVersion.v1_11_R1) ?
-                    Material.SHULKER_BOX : Material.BARRIER;
+                    resolveShulkerBox() : Material.BARRIER;
+
+    private static Material resolveShulkerBox() {
+        Material material = Material.getMaterial("SHULKER_BOX");
+        if (material != null) {
+            return material;
+        }
+        material = Material.getMaterial("PURPLE_SHULKER_BOX");
+        return material != null ? material : Material.BARRIER;
+    }
 
 
     public Buttons(UUID uuid) {
